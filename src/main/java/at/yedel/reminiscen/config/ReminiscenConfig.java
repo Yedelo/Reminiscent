@@ -48,9 +48,12 @@ public class ReminiscenConfig {
     @SerialEntry
     public boolean enabled = true;
 
+    @SerialEntry
+    public ClientSideAutoBlockConfig clientSideAutoBlockConfig = new ClientSideAutoBlockConfig();
+
     public static Screen getScreen(Screen parent) {
         return YetAnotherConfigLib.create(HANDLER, (defaults, config, builder) -> {
-                builder.title(Component.literal("Reminiscen Config"));
+            builder.title(Component.literal("Reminiscen Config"));
             builder.category(ConfigCategory.createBuilder().name(Component.literal("General"))
                 .option(Option.<Boolean>createBuilder()
                     .name(Component.literal("Enabled"))
@@ -63,9 +66,10 @@ public class ReminiscenConfig {
                     .controller(BooleanControllerBuilder::create)
                     .build()
                 )
-                .build());
-
-                return builder;
+                .build()
+            );
+            builder.category(ClientSideAutoBlockConfig.createCategory(config.clientSideAutoBlockConfig, defaults.clientSideAutoBlockConfig));
+            return builder;
             }
         ).generateScreen(parent);
     }
