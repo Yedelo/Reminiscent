@@ -25,7 +25,7 @@ stonecutter {
 		for (versionString in listOf("1.21.11", "26.1", "26.2", "26.3")) {
 			registerProject(versionString, "fabric")
 		}
-		registerProject("26.1", "neoforge")
+		// registerProject("26.1", "neoforge")
 		vcsVersion = "26.3-fabric"
 	}
 }

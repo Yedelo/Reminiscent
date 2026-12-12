@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "package": "at.yedel.reminiscen.mixin",
+  "compatibilityLevel": "${mixinJava}",
+  "client": [
+
+  ],
+  // hello comment
+  /* multiline comment */
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,19 +1,19 @@
 /*? if fabric {*/
 
-package at.yedel.advantimations.utils;
+package at.yedel.reminiscen.utils;
 
 
 
-import at.yedel.advantimations.config.AdvantimationsConfig;
+import at.yedel.reminiscen.config.ReminiscenConfig;
 import com.terraformersmc.modmenu.api.ConfigScreenFactory;
 import com.terraformersmc.modmenu.api.ModMenuApi;
 
 
 
-public class AdvantimationsModMenu implements ModMenuApi {
+public class ReminiscenModMenu implements ModMenuApi {
     @Override
     public ConfigScreenFactory<?> getModConfigScreenFactory() {
-        return AdvantimationsConfig::getScreen;
+        return ReminiscenConfig::getScreen;
     }
 }
 

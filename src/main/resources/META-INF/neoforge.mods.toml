@@ -10,7 +10,6 @@ displayName = "${modName}"
 description = "${modDescription}"
 logoFile = "${modIcon}"
 logoBlur = false
-credits = "thebaum64 for original sword texture in icon"
 authors = "Yedel"
 displayURL = "https://modrinth.com/mod/${modId}/"
 
