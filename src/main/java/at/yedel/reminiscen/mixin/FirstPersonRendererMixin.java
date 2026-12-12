@@ -25,11 +25,12 @@ public abstract class FirstPersonRendererMixin {
 
     //~ if >=26.2 'renderArmWithItem' -> 'submitArmWithItem' {
     @Inject(method = "submitArmWithItem", at = @At("HEAD"))
-    private void reminiscen$shouldAutoBlock(CallbackInfo ci, @Local(argsOnly = true) ItemStack itemStack) {
+    private void reminiscen$shouldAutoBlock(CallbackInfo ci, @Local(argsOnly = true) ItemStack itemStack, @Local(argsOnly = true) InteractionHand hand) {
         reminiscen$shouldAutoBlock = ReminiscenConfig.getInstance().enabled
             && ReminiscenConfig.getInstance().clientSideAutoBlockConfig.enabled
             && ReminiscenConfig.getInstance().clientSideAutoBlockConfig.enabledInFirstPerson
-            && ClientSideAutoBlock.getInstance().shouldAutoBlock(itemStack);
+            && ClientSideAutoBlock.getInstance().shouldAutoBlock(itemStack)
+            && hand == InteractionHand.MAIN_HAND;
     }
 
     @ModifyExpressionValue(method = "submitArmWithItem", at = @At(value = "FIELD", target = "Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;isUsingItem:Z"))
