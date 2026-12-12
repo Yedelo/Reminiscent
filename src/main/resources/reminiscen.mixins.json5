@@ -3,7 +3,9 @@
   "package": "at.yedel.reminiscen.mixin",
   "compatibilityLevel": "${mixinJava}",
   "client": [
-    "FirstPersonRendererMixin"
+    "FirstPersonRendererMixin",
+    "HumanoidModelMixin",
+    "HumanoidMobRendererMixin"
   ],
   // hello comment
   /* multiline comment */
