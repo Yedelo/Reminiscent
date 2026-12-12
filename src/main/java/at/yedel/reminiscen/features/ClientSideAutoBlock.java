@@ -22,7 +22,7 @@ public class ClientSideAutoBlock {
         return switch (ReminiscenConfig.getInstance().clientSideAutoBlockConfig.predicate) {
             case SWORD -> itemStack.is(ItemTags.SWORDS);
             case SWORD_OR_NONE -> itemStack.is(ItemTags.SWORDS) || itemStack.getUseAnimation() == ItemUseAnimation.NONE;
-            case ANY -> itemStack.isEmpty();
+            case ANY -> !itemStack.isEmpty();
         };
     }
 }
