@@ -16,7 +16,6 @@ import net.minecraft.network.chat.Component;
 public class ClientSideAutoBlockConfig {
     @SerialEntry public boolean enabled = false;
     @SerialEntry public boolean enabledInFirstPerson = true;
-    //@TODO implement in third person
     @SerialEntry public boolean enabledOnSelf = true;
     @SerialEntry public boolean enabledOnOtherPlayers = false;
     @SerialEntry public BlockingItemPredicate predicate = BlockingItemPredicate.SWORD;
