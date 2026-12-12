@@ -10,13 +10,13 @@ import dev.isxander.yacl3.api.controller.BooleanControllerBuilder;
 import dev.isxander.yacl3.api.controller.TickBoxControllerBuilder;
 import dev.isxander.yacl3.config.v2.api.SerialEntry;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.level.block.entity.vault.VaultBlockEntity;
 
 
 
 public class ClientSideAutoBlockConfig {
     @SerialEntry public boolean enabled = false;
     @SerialEntry public boolean enabledInFirstPerson = true;
+    //@TODO implement in third person
     @SerialEntry public boolean enabledOnSelf = true;
     @SerialEntry public boolean enabledOnOtherPlayers = false;
     @SerialEntry public BlockingItemPredicate predicate = BlockingItemPredicate.SWORD;
