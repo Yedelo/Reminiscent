@@ -45,11 +45,9 @@ public class ReminiscenConfig {
         HANDLER.load();
     }
 
-    @SerialEntry
-    public boolean enabled = true;
-
-    @SerialEntry
-    public ClientSideAutoBlockConfig clientSideAutoBlockConfig = new ClientSideAutoBlockConfig();
+    @SerialEntry public boolean enabled = true;
+    @SerialEntry public ShieldSwordBlockingConfig shieldSwordBlockingConfig = new ShieldSwordBlockingConfig();
+    @SerialEntry public ClientSideAutoBlockConfig clientSideAutoBlockConfig = new ClientSideAutoBlockConfig();
 
     public static Screen getScreen(Screen parent) {
         return YetAnotherConfigLib.create(HANDLER, (defaults, config, builder) -> {
@@ -68,9 +66,9 @@ public class ReminiscenConfig {
                 )
                 .build()
             );
+            builder.category(ShieldSwordBlockingConfig.createCategory(config.shieldSwordBlockingConfig, defaults.shieldSwordBlockingConfig));
             builder.category(ClientSideAutoBlockConfig.createCategory(config.clientSideAutoBlockConfig, defaults.clientSideAutoBlockConfig));
             return builder;
-            }
-        ).generateScreen(parent);
+        }).generateScreen(parent);
     }
 }
