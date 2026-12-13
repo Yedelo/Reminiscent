@@ -5,7 +5,8 @@
   "client": [
     "FirstPersonRendererMixin",
     "HumanoidModelMixin",
-    "HumanoidMobRendererMixin"
+    "HumanoidMobRendererMixin",
+    "IsUsingItemMixin"
   ],
   // hello comment
   /* multiline comment */
