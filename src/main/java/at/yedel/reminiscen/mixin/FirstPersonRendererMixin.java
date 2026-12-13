@@ -6,8 +6,10 @@ package at.yedel.reminiscen.mixin;
 import at.yedel.reminiscen.config.ReminiscenConfig;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
+import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.FirstPersonHandsAndItemsRenderer;
-import net.minecraft.client.renderer.state.level.FirstPersonHandsAndItemsRenderState;
+//? if >=26.3
+ import net.minecraft.client.renderer.state.level.FirstPersonHandsAndItemsRenderState;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
@@ -29,12 +31,15 @@ public abstract class FirstPersonRendererMixin {
 
     //~ if >=26.2 'renderArmWithItem' -> 'submitArmWithItem' {
     @Inject(method = "submitArmWithItem", at = @At("HEAD"))
-    private void reminiscen$shouldAutoBlock(CallbackInfo ci, @Local(argsOnly = true) FirstPersonHandsAndItemsRenderState state, @Local(argsOnly = true) ItemStack itemStack, @Local(argsOnly = true) InteractionHand hand) {
+    private void reminiscen$shouldAutoBlock(CallbackInfo ci, @Local(argsOnly = true) /*? if >=26.3 {*/ FirstPersonHandsAndItemsRenderState state/*?} else {*//*AbstractClientPlayer player*//*?}*/, @Local(argsOnly = true) ItemStack itemStack, @Local(argsOnly = true) InteractionHand hand) {
         reminiscen$shouldShieldSwordBlock = ReminiscenConfig.getInstance().enabled
             && ReminiscenConfig.getInstance().shieldSwordBlockingConfig.enabled
             && ReminiscenConfig.getInstance().shieldSwordBlockingConfig.enabledInFirstPerson
+            //~ if >=26.3 'player.getOffhandItem()' -> 'state.offHandItem'
             && state.offHandItem.getItem() instanceof ShieldItem // Holding shield in off-hand
+            //~ if >=26.3 'player.getUseItemRemainingTicks()' -> 'state.useItemRemainingTicks'
             && state.useItemRemainingTicks > 0 // Using item
+            //~ if >=26.3 'player.getMainHandItem()' -> 'state.mainHandItem'
             && ReminiscenConfig.getInstance().shieldSwordBlockingConfig.predicate.test(state.mainHandItem); // Holding sword in main hand
         reminiscen$passingOffHandAnimation = reminiscen$shouldShieldSwordBlock && hand == InteractionHand.OFF_HAND;
 
@@ -45,21 +50,21 @@ public abstract class FirstPersonRendererMixin {
             && hand == InteractionHand.MAIN_HAND; // in main hand
     }
 
-    @ModifyExpressionValue(method = "submitArmWithItem", at = @At(value = "FIELD", target = "Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;isUsingItem:Z"))
+    @ModifyExpressionValue(method = "submitArmWithItem", at = @At(/*? if >=26.3 {*/value = "FIELD", target = "Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;isUsingItem:Z"/*?} else {*//*value = "INVOKE", target = "Lnet/minecraft/client/player/AbstractClientPlayer;isUsingItem()Z"*//*?}*/))
     private boolean reminiscen$isUsingItem(boolean original) {
         if (reminiscen$passingOffHandAnimation) return false;
         if (reminiscen$shouldAutoBlock || reminiscen$shouldShieldSwordBlock) return true;
         return original;
     }
 
-    @ModifyExpressionValue(method = "submitArmWithItem", at = @At(value = "FIELD", target = "Lnet/minecraft/client/renderer/state/level/FirstPersonHandsAndItemsRenderState;useItemRemainingTicks:I"))
+    @ModifyExpressionValue(method = "submitArmWithItem", at = @At(/*? if >=26.3 {*/value = "FIELD", target = "Lnet/minecraft/client/renderer/state/level/FirstPersonHandsAndItemsRenderState;useItemRemainingTicks:I"/*?} else {*//*value = "INVOKE", target = "Lnet/minecraft/client/player/AbstractClientPlayer;getUseItemRemainingTicks()I"*//*?}*/))
     private int reminiscen$useItemRemainingTicks(int original) {
         if (reminiscen$passingOffHandAnimation) return 0;
         if (reminiscen$shouldAutoBlock || reminiscen$shouldShieldSwordBlock) return 1;
         return original;
     }
 
-    @ModifyExpressionValue(method = "submitArmWithItem", at = @At(value = "FIELD", target = "Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;useItemHand:Lnet/minecraft/world/InteractionHand;"))
+    @ModifyExpressionValue(method = "submitArmWithItem", at = /*? if >=26.3 {*/@At(value = "FIELD", target = "Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;useItemHand:Lnet/minecraft/world/InteractionHand;")/*?} else {*//*@At(value = "INVOKE", target = "Lnet/minecraft/client/player/AbstractClientPlayer;getUsedItemHand()Lnet/minecraft/world/InteractionHand;")*//*?}*/)
     private InteractionHand reminiscen$hand(InteractionHand original, @Local(argsOnly = true) InteractionHand hand) {
         if (reminiscen$passingOffHandAnimation) return null;
         if (reminiscen$shouldAutoBlock || reminiscen$shouldShieldSwordBlock) return hand;
