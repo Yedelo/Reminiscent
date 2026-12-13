@@ -9,6 +9,9 @@ import dev.isxander.yacl3.api.OptionDescription;
 import dev.isxander.yacl3.api.controller.ControllerBuilder;
 import dev.isxander.yacl3.api.controller.EnumControllerBuilder;
 import net.minecraft.network.chat.Component;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemUseAnimation;
 
 
 
@@ -21,6 +24,14 @@ public enum BlockingItemPredicate implements NameableEnum {
 
     BlockingItemPredicate(String name) {
         this.name = name;
+    }
+
+    public boolean test(ItemStack itemStack) {
+        return switch (this) {
+            case SWORD -> itemStack.is(ItemTags.SWORDS);
+            case SWORD_OR_NONE -> itemStack.is(ItemTags.SWORDS) || itemStack.getUseAnimation() == ItemUseAnimation.NONE;
+            case ANY -> !itemStack.isEmpty();
+        };
     }
 
     public static Option<BlockingItemPredicate> createOption(Binding<BlockingItemPredicate> binding) {
