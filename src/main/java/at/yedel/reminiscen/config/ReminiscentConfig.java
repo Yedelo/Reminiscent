@@ -17,7 +17,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
 import java.nio.file.Path;
-import java.util.function.Consumer;
 
 
 
