@@ -54,6 +54,7 @@ public class ShieldSwordBlockingConfig {
                     (enabledOnSelf) -> config.enabledOnSelf = enabledOnSelf
                 )
                 .controller(TickBoxControllerBuilder::create)
+                .available(false)
                 .build()
             )
             .option(Option.<Boolean>createBuilder()
@@ -65,6 +66,7 @@ public class ShieldSwordBlockingConfig {
                     (enabledOnOtherPlayers) -> config.enabledOnOtherPlayers = enabledOnOtherPlayers
                 )
                 .controller(TickBoxControllerBuilder::create)
+                .available(false)
                 .build()
             )
             .option(BlockingItemPredicate.createOption(Binding.generic(defaults.predicate, () -> config.predicate, (predicate) -> config.predicate = predicate)))
