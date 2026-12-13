@@ -23,4 +23,5 @@ Brings back the sword-blocking of yesteryear
 
 ## Alpha notice
 
-Shield Sword Blocking doesn't work on the entity model.
+- Shield Sword Blocking doesn't work on the entity model.
+- 26.1 is untested.
