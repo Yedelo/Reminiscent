@@ -6,7 +6,6 @@ import dev.isxander.yacl3.api.Binding;
 import dev.isxander.yacl3.api.NameableEnum;
 import dev.isxander.yacl3.api.Option;
 import dev.isxander.yacl3.api.OptionDescription;
-import dev.isxander.yacl3.api.controller.ControllerBuilder;
 import dev.isxander.yacl3.api.controller.EnumControllerBuilder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.tags.ItemTags;

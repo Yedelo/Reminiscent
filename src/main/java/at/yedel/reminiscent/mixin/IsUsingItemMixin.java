@@ -3,7 +3,6 @@ package at.yedel.reminiscent.mixin;
 
 
 import at.yedel.reminiscent.config.ReminiscentConfig;
-import at.yedel.reminiscent.utils.LocalPlayerPredicate;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.client.player.LocalPlayer;
