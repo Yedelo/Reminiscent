@@ -18,3 +18,5 @@ Brings back the sword-blocking of yesteryear
 
 ## Features
 
+- **Shield Sword Blocking**: Show the sword blocking animation in the main hand when using a shield in the off hand.
+- **Client-Side Auto Block**: Always shows the blocking animation visually in the main hand.
