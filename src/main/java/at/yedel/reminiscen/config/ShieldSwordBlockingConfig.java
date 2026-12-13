@@ -23,7 +23,7 @@ public class ShieldSwordBlockingConfig {
     public static ConfigCategory createCategory(ShieldSwordBlockingConfig config, ShieldSwordBlockingConfig defaults) {
         return ConfigCategory.createBuilder()
             .name(Component.literal("Shield Sword Blocking"))
-            .tooltip(Component.literal("Show the blocking animation when using a shield."))
+            .tooltip(Component.literal("Show the sword blocking animation in the main hand when using a shield in the off hand."))
             .option(Option.<Boolean>createBuilder()
                 .name(Component.literal("Enabled"))
                 .binding(

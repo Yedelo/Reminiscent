@@ -23,7 +23,7 @@ public class ClientSideAutoBlockConfig {
     public static ConfigCategory createCategory(ClientSideAutoBlockConfig config, ClientSideAutoBlockConfig defaults) {
         return ConfigCategory.createBuilder()
             .name(Component.literal("Client-Side Auto Block"))
-            .tooltip(Component.literal("Always shows the blocking animation visually."))
+            .tooltip(Component.literal("Always shows the blocking animation visually in the main hand."))
             .option(Option.<Boolean>createBuilder()
                 .name(Component.literal("Enabled"))
                 .binding(
