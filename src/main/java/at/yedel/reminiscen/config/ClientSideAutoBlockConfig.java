@@ -1,4 +1,4 @@
-package at.yedel.reminiscen.config;
+package at.yedel.reminiscent.config;
 
 
 

@@ -1,4 +1,4 @@
-package at.yedel.reminiscen.config;
+package at.yedel.reminiscent.config;
 
 
 
@@ -21,14 +21,14 @@ import java.util.function.Consumer;
 
 
 
-public class ReminiscenConfig {
+public class ReminiscentConfig {
     /*? if fabric {*/
-    private static final Path CONFIG_FILE_PATH = FabricLoader.getInstance().getConfigDir().resolve("reminiscen.json");
+    private static final Path CONFIG_FILE_PATH = FabricLoader.getInstance().getConfigDir().resolve("reminiscent.json");
     /*?} else if neoforge {*/
-    /*private static final Path CONFIG_FILE_PATH = FMLPaths.CONFIGDIR.get().resolve("reminiscen.json");
+    /*private static final Path CONFIG_FILE_PATH = FMLPaths.CONFIGDIR.get().resolve("reminiscent.json");
     *//*?}*/
-    public static final ConfigClassHandler<ReminiscenConfig> HANDLER = ConfigClassHandler.createBuilder(ReminiscenConfig.class)
-        .id(Identifier.fromNamespaceAndPath("reminiscen", "reminiscen-config"))
+    public static final ConfigClassHandler<ReminiscentConfig> HANDLER = ConfigClassHandler.createBuilder(ReminiscentConfig.class)
+        .id(Identifier.fromNamespaceAndPath("reminiscent", "reminiscent-config"))
         .serializer(
             config -> GsonConfigSerializerBuilder.create(config)
                 .setPath(CONFIG_FILE_PATH)
@@ -37,7 +37,7 @@ public class ReminiscenConfig {
         )
         .build();
 
-    public static ReminiscenConfig getInstance() {
+    public static ReminiscentConfig getInstance() {
         return HANDLER.instance();
     }
 
@@ -51,7 +51,7 @@ public class ReminiscenConfig {
 
     public static Screen getScreen(Screen parent) {
         return YetAnotherConfigLib.create(HANDLER, (defaults, config, builder) -> {
-            builder.title(Component.literal("Reminiscen Config"));
+            builder.title(Component.literal("Reminiscent Config"));
             builder.category(ConfigCategory.createBuilder().name(Component.literal("General"))
                 .option(Option.<Boolean>createBuilder()
                     .name(Component.literal("Enabled"))

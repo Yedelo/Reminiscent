@@ -1,10 +1,10 @@
-# Reminiscen
+# Reminiscent
 
-![logo](src/main/resources/assets/reminiscen/reminiscen.png)
+![logo](src/main/resources/assets/reminiscent/reminiscent.png)
 
 ![discord yedel](https://img.shields.io/badge/discord-yedel-blue)
 
-![github release version](https://img.shields.io/github/v/release/Yedelo/Reminiscen?include_prereleases&label=github)
+![github release version](https://img.shields.io/github/v/release/Yedelo/Reminiscent?include_prereleases&label=github)
 
 ![modrinth latest version](https://img.shields.io/modrinth/v/VgSIemkt?label=modrinth)
 

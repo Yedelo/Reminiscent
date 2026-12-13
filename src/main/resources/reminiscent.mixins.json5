@@ -1,6 +1,6 @@
 {
   "required": true,
-  "package": "at.yedel.reminiscen.mixin",
+  "package": "at.yedel.reminiscent.mixin",
   "compatibilityLevel": "${mixinJava}",
   "client": [
     "FirstPersonRendererMixin",

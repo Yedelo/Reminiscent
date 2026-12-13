@@ -1,9 +1,9 @@
-package at.yedel.reminiscen.mixin;
+package at.yedel.reminiscent.mixin;
 
 
 
-import at.yedel.reminiscen.config.ReminiscenConfig;
-import at.yedel.reminiscen.utils.LocalPlayerPredicate;
+import at.yedel.reminiscent.config.ReminiscentConfig;
+import at.yedel.reminiscent.utils.LocalPlayerPredicate;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.client.player.LocalPlayer;
@@ -21,13 +21,13 @@ import org.spongepowered.asm.mixin.injection.At;
 @Mixin(IsUsingItem.class)
 public abstract class IsUsingItemMixin {
     @ModifyExpressionValue(method = "get", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;isUsingItem()Z"))
-    private boolean reminiscen$dropShieldWhenSwordBlocking(boolean original, @Local(argsOnly = true) ItemStack itemStack, @Local(argsOnly = true) LivingEntity owner) {
-        if (ReminiscenConfig.getInstance().enabled
-            && ReminiscenConfig.getInstance().shieldSwordBlockingConfig.enabled
-            && ReminiscenConfig.getInstance().shieldSwordBlockingConfig.enabledInFirstPerson || reminiscen$entityMatches(owner) // Entity is correct
+    private boolean reminiscent$dropShieldWhenSwordBlocking(boolean original, @Local(argsOnly = true) ItemStack itemStack, @Local(argsOnly = true) LivingEntity owner) {
+        if (ReminiscentConfig.getInstance().enabled
+            && ReminiscentConfig.getInstance().shieldSwordBlockingConfig.enabled
+            && ReminiscentConfig.getInstance().shieldSwordBlockingConfig.enabledInFirstPerson || reminiscent$entityMatches(owner) // Entity is correct
             && itemStack.getItem() instanceof ShieldItem // item being tested for use is shield
             && original // is using that shield
-            && ReminiscenConfig.getInstance().shieldSwordBlockingConfig.predicate.test(owner.getMainHandItem()) // and holding sword in main hand
+            && ReminiscentConfig.getInstance().shieldSwordBlockingConfig.predicate.test(owner.getMainHandItem()) // and holding sword in main hand
         ) {
             return false;
         }
@@ -35,9 +35,9 @@ public abstract class IsUsingItemMixin {
     }
 
     @Unique
-    private boolean reminiscen$entityMatches(Entity entity) {
+    private boolean reminiscent$entityMatches(Entity entity) {
         return entity instanceof LocalPlayer
-            ? ReminiscenConfig.getInstance().clientSideAutoBlockConfig.enabledOnSelf
-            : ReminiscenConfig.getInstance().clientSideAutoBlockConfig.enabledOnOtherPlayers;
+            ? ReminiscentConfig.getInstance().clientSideAutoBlockConfig.enabledOnSelf
+            : ReminiscentConfig.getInstance().clientSideAutoBlockConfig.enabledOnOtherPlayers;
     }
 }

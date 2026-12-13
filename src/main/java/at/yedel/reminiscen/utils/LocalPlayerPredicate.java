@@ -1,4 +1,4 @@
-package at.yedel.reminiscen.utils;
+package at.yedel.reminiscent.utils;
 
 
 
@@ -10,7 +10,7 @@ import net.minecraft.world.entity.Entity;
 
 
 public class LocalPlayerPredicate {
-    public static final RenderStateDataKey<Boolean> LOCAL_PLAYER_KEY = RenderStateDataKey.create(() -> "Reminiscen local player predicate");
+    public static final RenderStateDataKey<Boolean> LOCAL_PLAYER_KEY = RenderStateDataKey.create(() -> "Reminiscent local player predicate");
 
     public static void setFor(HumanoidRenderState state, Entity entity) {
         state.setData(LOCAL_PLAYER_KEY, entity instanceof LocalPlayer);

@@ -1,8 +1,8 @@
-package at.yedel.reminiscen.mixin;
+package at.yedel.reminiscent.mixin;
 
 
 
-import at.yedel.reminiscen.utils.LocalPlayerPredicate;
+import at.yedel.reminiscent.utils.LocalPlayerPredicate;
 import net.minecraft.client.renderer.entity.HumanoidMobRenderer;
 import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import net.minecraft.client.renderer.item.ItemModelResolver;
@@ -17,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(HumanoidMobRenderer.class)
 public abstract class HumanoidMobRendererMixin {
     @Inject(method = "extractHumanoidRenderState", at = @At("HEAD"))
-    private static void reminiscen$attachLocalEntityState(LivingEntity entity, HumanoidRenderState state, float partialTicks, ItemModelResolver itemModelResolver, CallbackInfo ci) {
+    private static void reminiscent$attachLocalEntityState(LivingEntity entity, HumanoidRenderState state, float partialTicks, ItemModelResolver itemModelResolver, CallbackInfo ci) {
         LocalPlayerPredicate.setFor(state, entity);
     }
 }
