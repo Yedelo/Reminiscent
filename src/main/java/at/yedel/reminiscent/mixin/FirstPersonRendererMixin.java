@@ -6,6 +6,7 @@ package at.yedel.reminiscent.mixin;
 import at.yedel.reminiscent.config.ReminiscentConfig;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
+import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.FirstPersonHandsAndItemsRenderer;
 //? if >=26.3
  import net.minecraft.client.renderer.state.level.FirstPersonHandsAndItemsRenderState;
