@@ -16,8 +16,8 @@ import net.minecraft.network.chat.Component;
 public class ShieldSwordBlockingConfig {
     @SerialEntry public boolean enabled = false;
     @SerialEntry public boolean enabledInFirstPerson = true;
-    @SerialEntry public boolean enabledOnSelf = true;
-    @SerialEntry public boolean enabledOnOtherPlayers = true;
+    @SerialEntry public boolean enabledOnSelf = false;
+    @SerialEntry public boolean enabledOnOtherPlayers = false;
     @SerialEntry public BlockingItemPredicate predicate = BlockingItemPredicate.SWORD;
 
     public static ConfigCategory createCategory(ShieldSwordBlockingConfig config, ShieldSwordBlockingConfig defaults) {
