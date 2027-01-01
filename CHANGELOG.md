@@ -1,3 +1,3 @@
-## **1.0.0-alpha.1**
+## **1.0.0-alpha.2**
 
-Initial alpha
+- Surface bug fixes :3
