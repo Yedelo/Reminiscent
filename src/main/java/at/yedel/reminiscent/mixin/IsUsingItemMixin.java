@@ -36,7 +36,7 @@ public abstract class IsUsingItemMixin {
     @Unique
     private boolean reminiscent$entityMatches(Entity entity) {
         return entity instanceof LocalPlayer
-            ? ReminiscentConfig.getInstance().clientSideAutoBlockConfig.enabledOnSelf
-            : ReminiscentConfig.getInstance().clientSideAutoBlockConfig.enabledOnOtherPlayers;
+            ? ReminiscentConfig.getInstance().shieldSwordBlockingConfig.enabledOnSelf
+            : ReminiscentConfig.getInstance().shieldSwordBlockingConfig.enabledOnOtherPlayers;
     }
 }
