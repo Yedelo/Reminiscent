@@ -27,7 +27,7 @@ public abstract class HumanoidModelMixin<T extends HumanoidRenderState> {
 
     @Inject(method = "setupAnim(Lnet/minecraft/client/renderer/entity/state/HumanoidRenderState;)V", at = @At("HEAD"))
     private void reminiscent$shouldAutoBlock(T state, CallbackInfo ci) {
-        ItemStack offHandItem = state.mainArm == HumanoidArm.LEFT ? state.leftHandItemStack : state.rightHandItemStack;
+        ItemStack offHandItem = state.mainArm == HumanoidArm.RIGHT ? state.leftHandItemStack : state.rightHandItemStack;
         reminiscent$shouldShieldSwordBlock = ReminiscentConfig.getInstance().enabled
             && ReminiscentConfig.getInstance().shieldSwordBlockingConfig.enabled
             && reminiscent$entityMatches(state) // Correct entity
