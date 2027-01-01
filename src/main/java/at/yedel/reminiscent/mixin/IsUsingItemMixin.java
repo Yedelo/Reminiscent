@@ -23,7 +23,7 @@ public abstract class IsUsingItemMixin {
     private boolean reminiscent$dropShieldWhenSwordBlocking(boolean original, @Local(argsOnly = true) ItemStack itemStack, @Local(argsOnly = true) LivingEntity owner) {
         if (ReminiscentConfig.getInstance().enabled
             && ReminiscentConfig.getInstance().shieldSwordBlockingConfig.enabled
-            && ReminiscentConfig.getInstance().shieldSwordBlockingConfig.enabledInFirstPerson || reminiscent$entityMatches(owner) // Entity is correct
+            && (ReminiscentConfig.getInstance().shieldSwordBlockingConfig.enabledInFirstPerson || reminiscent$entityMatches(owner)) // Entity is correct
             && itemStack.getItem() instanceof ShieldItem // item being tested for use is shield
             && original // is using that shield
             && ReminiscentConfig.getInstance().shieldSwordBlockingConfig.predicate.test(owner.getMainHandItem()) // and holding sword in main hand
