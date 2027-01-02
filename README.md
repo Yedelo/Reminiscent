@@ -18,4 +18,4 @@ Brings back the sword-blocking of yesteryear
   - Show the sword blocking animation when right-clicking
   - Show the sword blocking animation as a substitute for the shield
   - Show the sword blocking animation always, if you're into those visuals
-- Enable the sword blocking functionality in first person, on yourself and other entities
+- Enable the sword blocking functionality in first person, on yourself and other players
