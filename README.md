@@ -2,11 +2,7 @@
 
 ![logo](src/main/resources/assets/reminiscent/reminiscent.png)
 
-![discord yedel](https://img.shields.io/badge/discord-yedel-blue)
-
-![github release version](https://img.shields.io/github/v/release/Yedelo/Reminiscent?include_prereleases&label=github)
-
-![modrinth latest version](https://img.shields.io/modrinth/v/VgSIemkt?label=modrinth)
+![github release version](https://img.shields.io/github/v/release/Yedelo/Reminiscent?include_prereleases&label=github) ![modrinth latest version](https://img.shields.io/modrinth/v/VgSIemkt?label=modrinth) ![discord yedel](https://img.shields.io/badge/discord-yedel-blue)
 
 Brings back the sword-blocking of yesteryear
 
@@ -18,10 +14,8 @@ Brings back the sword-blocking of yesteryear
 
 ## Features
 
-- **Shield Sword Blocking**: Show the sword blocking animation in the main hand when using a shield in the off hand.
-- **Client-Side Auto Block**: Always shows the blocking animation visually in the main hand.
-
-## Alpha notice
-
-- Shield Sword Blocking doesn't work on the entity model.
-- 26.1 is untested.
+- **Blocking Modes**: 
+  - Show the sword blocking animation when right-clicking
+  - Show the sword blocking animation as a substitute for the shield
+  - Show the sword blocking animation always, if you're into those visuals
+- Enable the sword blocking functionality in first person, on yourself and other entities
