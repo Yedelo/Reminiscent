@@ -22,10 +22,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(HumanoidModel.class)
 public abstract class HumanoidModelMixin<T extends HumanoidRenderState> {
-
-
     @Inject(method = "setupAnim(Lnet/minecraft/client/renderer/entity/state/HumanoidRenderState;)V", at = @At("HEAD"))
-    private void reminiscent$shouldAutoBlock(T state, CallbackInfo ci) {
+    private void reminiscent$decideUsingItem(T state, CallbackInfo ci) {
 
     }
 
