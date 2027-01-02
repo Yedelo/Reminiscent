@@ -21,22 +21,6 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class IsUsingItemMixin {
     @ModifyExpressionValue(method = "get", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;isUsingItem()Z"))
     private boolean reminiscent$dropShieldWhenSwordBlocking(boolean original, @Local(argsOnly = true) ItemStack itemStack, @Local(argsOnly = true) LivingEntity owner) {
-        if (ReminiscentConfig.getInstance().enabled
-            && ReminiscentConfig.getInstance().shieldSwordBlockingConfig.enabled
-            && (ReminiscentConfig.getInstance().shieldSwordBlockingConfig.enabledInFirstPerson || reminiscent$entityMatches(owner)) // Entity is correct
-            && itemStack.getItem() instanceof ShieldItem // item being tested for use is shield
-            && original // is using that shield
-            && ReminiscentConfig.getInstance().shieldSwordBlockingConfig.predicate.test(owner.getMainHandItem()) // and holding sword in main hand
-        ) {
-            return false;
-        }
         return original;
-    }
-
-    @Unique
-    private boolean reminiscent$entityMatches(Entity entity) {
-        return entity instanceof LocalPlayer
-            ? ReminiscentConfig.getInstance().shieldSwordBlockingConfig.enabledOnSelf
-            : ReminiscentConfig.getInstance().shieldSwordBlockingConfig.enabledOnOtherPlayers;
     }
 }
